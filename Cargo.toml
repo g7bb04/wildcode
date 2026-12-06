@@ -1,9 +1,9 @@
 [package]
-name = "wild-ide"
+name = "ye-ide"
 version = "0.1.0"
 edition = "2021"
-authors = ["Wild IDE contributors"]
-description = "Wild IDE (野IDE) - a tiny Arduino/ESP32 IDE"
+authors = ["Ye IDE contributors"]
+description = "Ye IDE (野IDE) - a tiny Arduino/ESP32 IDE"
 license = "MIT"
 readme = "README.md"
 
@@ -19,6 +19,9 @@ ureq = "2.10"
 zip = { version = "2.2", default-features = false, features = ["deflate"] }
 flate2 = "1"
 tar = "0.4"
+
+[build-dependencies]
+winresource = "0.1"
 
 [profile.release]
 opt-level = "s"

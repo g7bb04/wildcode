@@ -3,7 +3,7 @@ use crate::boards::{self, Board};
 use crate::config::{self, Config, ThemeChoice, APP_NAME, APP_NAME_ZH};
 use crate::editor;
 use crate::events::{BgEvent, EnvInfo};
-use crate::runner::{Runner, TaskKind};
+use crate::runner::{Runner, TaskKind, TaskPhase};
 use crate::serial::SerialManager;
 use crate::theme::{self, palette, ACCENT, ERROR, OK, WARN};
 use crate::toolchain::{self, Toolchain};
@@ -76,7 +76,7 @@ struct LogLine {
     level: LogLevel,
 }
 
-pub struct WildApp {
+pub struct YeApp {
     cfg: Config,
     code: String,
     last_saved: String,
@@ -104,6 +104,8 @@ pub struct WildApp {
     status_kind: StatusKind,
 
     runner: Option<Runner>,
+    /// Stage of the running task, so status text can follow the real progress.
+    phase: Option<TaskPhase>,
     next_task_id: u64,
     tx: Sender<BgEvent>,
     rx: Receiver<BgEvent>,
@@ -118,7 +120,7 @@ pub struct WildApp {
     last_port_refresh: Instant,
 }
 
-impl WildApp {
+impl YeApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         theme::install_fonts(&cc.egui_ctx);
 
@@ -156,6 +158,7 @@ impl WildApp {
             status: "就绪".to_owned(),
             status_kind: StatusKind::Info,
             runner: None,
+            phase: None,
             next_task_id: 1,
             tx,
             rx,
@@ -174,7 +177,7 @@ impl WildApp {
         if app.toolchain.cli.is_some() {
             app.push_log(
                 format!(
-                    "Wild IDE {} · Arduino CLI {}",
+                    "Ye IDE {} · Arduino CLI {}",
                     APP_VERSION,
                     app.toolchain.version.as_deref().unwrap_or("?")
                 ),
@@ -192,6 +195,12 @@ impl WildApp {
                 BgEvent::Output { task, line } => {
                     if self.runner.as_ref().is_some_and(|runner| runner.id == task) {
                         self.push_output(line);
+                    }
+                }
+                BgEvent::Phase { task, phase } => {
+                    if self.runner.as_ref().is_some_and(|runner| runner.id == task) {
+                        self.phase = Some(phase);
+                        self.status_busy(format!("正在{}…", phase.label()));
                     }
                 }
                 BgEvent::Finished {
@@ -287,6 +296,7 @@ impl WildApp {
         let runner = self.runner.take().unwrap();
         let kind = runner.kind;
         let elapsed = runner.elapsed_seconds_f64();
+        self.phase = None;
         self.focus_serial_at = None;
 
         match kind {
@@ -361,7 +371,7 @@ impl WildApp {
                 }
                 self.serial_was_open = false;
                 if success {
-                    self.status_success(format!("上传成功（{elapsed:.1}s）· {}", self.cfg.port));
+                    self.status_success(format!("上传完成（{elapsed:.1}s）· {}", self.cfg.port));
                     self.push_log(format!("✓ 上传成功，用时 {elapsed:.1}s"), LogLevel::Success);
                     let summary = self.report.upload_summary();
                     if !summary.is_empty() {
@@ -576,7 +586,11 @@ impl WildApp {
             Action::StopTask => {
                 if let Some(runner) = &self.runner {
                     runner.stop();
-                    self.status_busy(format!("正在停止{}…", runner.kind.label()));
+                    let label = self
+                        .phase
+                        .map(TaskPhase::label)
+                        .unwrap_or_else(|| runner.kind.label());
+                    self.status_busy(format!("正在停止{label}…"));
                 }
             }
             Action::ClearSerial => {
@@ -641,7 +655,10 @@ impl WildApp {
         };
         let id = self.begin_task(kind);
         self.bottom_tab = BottomTab::Output;
-        self.status_busy(format!("正在{}…", kind.label()));
+        // Every run starts by compiling; the worker reports the switch to the
+        // upload stage with `BgEvent::Phase`, so the status text keeps up with
+        // the real progress instead of saying "上传" the whole time.
+        self.status_busy(format!("正在{}…", TaskPhase::Compiling.label()));
 
         let board_name = boards::board_name(&self.boards, &self.cfg.board).to_owned();
         let cli_version = self
@@ -725,6 +742,12 @@ impl WildApp {
             }
 
             if let Some(port) = upload_port.as_deref() {
+                // Compilation finished successfully: the run is now flashing,
+                // so the status bar switches from "编译" to "上传".
+                let _ = tx.send(BgEvent::Phase {
+                    task: id,
+                    phase: TaskPhase::Uploading,
+                });
                 let _ = tx.send(BgEvent::Output {
                     task: id,
                     line: format!("编译完成，准备上传到 {port}…"),
@@ -879,6 +902,10 @@ impl WildApp {
         self.next_task_id = self.next_task_id.wrapping_add(1);
         self.report = arduino::TaskReport::default();
         self.runner = Some(Runner::new(id, kind, Arc::new(AtomicBool::new(false))));
+        self.phase = match kind {
+            TaskKind::Compile | TaskKind::Upload => Some(TaskPhase::Compiling),
+            TaskKind::CoreInstall | TaskKind::CliInstall => None,
+        };
         id
     }
 
@@ -931,7 +958,7 @@ impl WildApp {
     fn toggle_serial(&mut self) {
         if self.serial.is_open() {
             self.serial.close();
-            self.serial.push_line("[Wild IDE] 串口已关闭");
+            self.serial.push_line("[Ye IDE] 串口已关闭");
             self.serial_was_open = false;
             self.reopen_at = None;
             self.status_info("串口已关闭");
@@ -952,7 +979,7 @@ impl WildApp {
         match self.serial.open(&port, baud, self.tx.clone()) {
             Ok(()) => {
                 self.serial
-                    .push_line(&format!("[Wild IDE] 串口已连接：{port} @ {baud}"));
+                    .push_line(&format!("[Ye IDE] 串口已连接：{port} @ {baud}"));
                 self.bottom_tab = BottomTab::Serial;
                 self.status_success(format!("串口 {port} 已连接"));
                 true
@@ -1230,14 +1257,14 @@ impl WildApp {
                         *action = Action::StopTask;
                     }
                     ui.add(egui::Spinner::new().size(15.0));
+                    let label = self
+                        .phase
+                        .map(TaskPhase::label)
+                        .unwrap_or_else(|| runner.kind.label());
                     ui.label(
-                        RichText::new(format!(
-                            "{} {}s",
-                            runner.kind.label(),
-                            runner.elapsed_seconds()
-                        ))
-                        .size(12.5)
-                        .color(p.weak_text),
+                        RichText::new(format!("{label} {}s", runner.elapsed_seconds()))
+                            .size(12.5)
+                            .color(p.weak_text),
                     );
                 } else {
                     if ui
@@ -1973,7 +2000,7 @@ impl WildApp {
         ui.separator();
         ui.horizontal(|ui| {
             ui.label(
-                RichText::new(format!("Wild IDE 野IDE v{APP_VERSION}"))
+                RichText::new(format!("Ye IDE 野IDE v{APP_VERSION}"))
                     .size(11.0)
                     .color(p.weak_text),
             );
@@ -2006,7 +2033,7 @@ impl WildApp {
     }
 }
 
-impl eframe::App for WildApp {
+impl eframe::App for YeApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.poll_events();
         self.tick(ctx);
@@ -2257,8 +2284,7 @@ mod tests {
 
     #[test]
     fn save_as_creates_a_matching_folder() {
-        let base =
-            std::env::temp_dir().join(format!("wild-ide-save-as-test-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("ye-ide-save-as-test-{}", std::process::id()));
         let source = base.join("Blink.ino");
         let expected = base.join("Blink").join("Blink.ino");
         assert_eq!(save_as_target(source), expected);

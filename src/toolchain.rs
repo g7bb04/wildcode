@@ -20,7 +20,7 @@ const ESP32_CN_INDEX_URL: &str =
 const CLI_CDN_BASE: &str = "https://downloads.arduino.cc/arduino-cli/";
 const CLI_FALLBACK_VERSION: &str = "1.5.1";
 const RELEASE_API: &str = "https://api.github.com/repos/arduino/arduino-cli/releases/latest";
-const USER_AGENT: &str = "WildIDE/0.1 (+https://github.com/arduino/arduino-cli)";
+const USER_AGENT: &str = "YeIDE/0.1 (+https://github.com/arduino/arduino-cli)";
 
 #[derive(Debug, Clone, Default)]
 pub struct Toolchain {

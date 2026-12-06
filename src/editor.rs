@@ -63,7 +63,7 @@ pub fn show(
                             };
                             ui.add(
                                 TextEdit::multiline(code)
-                                    .id(egui::Id::new("wild_code_editor"))
+                                    .id(egui::Id::new("ye_code_editor"))
                                     .code_editor()
                                     .font(FontSelection::FontId(font_id.clone()))
                                     .margin(egui::Margin::symmetric(8.0, 4.0))

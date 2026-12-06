@@ -21,6 +21,28 @@ impl TaskKind {
     }
 }
 
+/// Which stage of a task is currently executing.
+///
+/// An upload run is really two stages back to back: `arduino-cli compile`
+/// first, then `arduino-cli upload`. The UI reports them separately so the
+/// status text always matches what is actually happening.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TaskPhase {
+    /// Sketch compilation (the first stage of every run).
+    Compiling,
+    /// Flashing the compiled binary over the serial port.
+    Uploading,
+}
+
+impl TaskPhase {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Compiling => "编译",
+            Self::Uploading => "上传",
+        }
+    }
+}
+
 pub struct Runner {
     pub id: u64,
     pub kind: TaskKind,

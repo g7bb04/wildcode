@@ -1,4 +1,5 @@
 use crate::boards::Board;
+use crate::runner::TaskPhase;
 use std::sync::mpsc::Sender;
 
 /// Events produced by background workers and the serial reader.
@@ -6,6 +7,8 @@ use std::sync::mpsc::Sender;
 pub enum BgEvent {
     /// One line of output belonging to a task.
     Output { task: u64, line: String },
+    /// The task moved on to another stage (e.g. compile -> upload).
+    Phase { task: u64, phase: TaskPhase },
     /// A task has ended.
     Finished {
         task: u64,
