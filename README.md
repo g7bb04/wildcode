@@ -24,7 +24,7 @@
 
 ### 1. 获取程序
 
-从 [Release](https://gitee.com/fablabswjtu/wildcode/releases) 下载，或从源码构建（见下文）。Windows 上直接运行 `ye-ide.exe`。
+从 [Gitee Release](https://gitee.com/fablabswjtu/wildcode/releases) 或 [GitHub Releases](https://github.com/g7bb04/wildcode/releases) 下载，或从源码构建（见下文）。Windows 上直接运行 `ye-ide.exe`。
 
 ### 2. 首次准备（只需一次）
 

@@ -1014,6 +1014,23 @@ kbd {
   box-shadow: 0 12px 30px rgba(11, 13, 15, 0.18);
 }
 
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button-line {
+  color: #0b0d0f;
+  background: transparent;
+  border-color: rgba(11, 13, 15, 0.28);
+}
+
+.button-line:hover {
+  border-color: #0b0d0f;
+  background: rgba(11, 13, 15, 0.04);
+}
+
 .download-meta {
   display: flex;
   flex-wrap: wrap;

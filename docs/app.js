@@ -107,6 +107,7 @@ const I18N = {
     "download.title": "下载 <span class='accent-dark'>Windows 测试版</span>",
     "download.lede": "Windows 10 / 11 64 位免安装测试包。macOS / Linux 版本尚未提供。",
     "download.button": "前往 Gitee 下载",
+    "download.buttonGithub": "前往 GitHub 下载",
     "download.unsigned": "未签名测试版",
     "download.file": "文件",
     "download.sha": "SHA256",
@@ -114,6 +115,7 @@ const I18N = {
     "download.copied": "已复制",
     "download.warning": "测试版没有代码签名，Windows SmartScreen 可能提示风险。选择「更多信息」→「仍要运行」。",
     "download.checksum": "在 Gitee 查看发布页",
+    "download.checksumGithub": "在 GitHub 查看发布页",
 
     "faq.eyebrow": "BEFORE YOU GO",
     "faq.title": "几个常见问题。",
@@ -233,6 +235,7 @@ const I18N = {
     "download.title": "Download the <span class='accent-dark'>Windows test build</span>",
     "download.lede": "A portable test package for Windows 10 / 11 64-bit. macOS and Linux builds are not available yet.",
     "download.button": "Download on Gitee",
+    "download.buttonGithub": "Download on GitHub",
     "download.unsigned": "Unsigned test build",
     "download.file": "File",
     "download.sha": "SHA256",
@@ -240,6 +243,7 @@ const I18N = {
     "download.copied": "Copied",
     "download.warning": "The test build is unsigned, so Windows SmartScreen may warn you. Choose “More info” → “Run anyway”.",
     "download.checksum": "View the release on Gitee",
+    "download.checksumGithub": "View the release on GitHub",
 
     "faq.eyebrow": "BEFORE YOU GO",
     "faq.title": "A few common questions.",
