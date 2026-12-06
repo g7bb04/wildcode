@@ -4,7 +4,7 @@ A tiny Arduino / ESP32 IDE written in Rust. No project tree, no plugin marketpla
 just open the app, open the serial port, write code, compile and upload. The layout feels like
 a serial debugging tool.
 
-[中文](README.md) · [Website](https://g7bb04.github.io/yecode/) · [GitHub](https://github.com/g7bb04/yecode) · [Gitee](https://gitee.com/fablabswjtu/yecode)
+[中文](README.md) · [Website](https://g7bb04.github.io/wildcode/) · [GitHub](https://github.com/g7bb04/wildcode) · [Gitee](https://gitee.com/fablabswjtu/wildcode)
 
 ## Features
 
@@ -32,7 +32,7 @@ a serial debugging tool.
 
 ### 1. Get the app
 
-Download a [release build](https://gitee.com/fablabswjtu/yecode/releases), or build from source (see below). On Windows, run `ye-ide.exe`.
+Download a [release build](https://gitee.com/fablabswjtu/wildcode/releases), or build from source (see below). On Windows, run `ye-ide.exe`.
 
 ### 2. First-time setup (once)
 
