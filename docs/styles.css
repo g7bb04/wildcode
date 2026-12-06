@@ -1020,17 +1020,6 @@ kbd {
   gap: 10px;
 }
 
-.button-line {
-  color: #0b0d0f;
-  background: transparent;
-  border-color: rgba(11, 13, 15, 0.28);
-}
-
-.button-line:hover {
-  border-color: #0b0d0f;
-  background: rgba(11, 13, 15, 0.04);
-}
-
 .download-meta {
   display: flex;
   flex-wrap: wrap;

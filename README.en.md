@@ -32,7 +32,7 @@ a serial debugging tool.
 
 ### 1. Get the app
 
-Download from [Gitee releases](https://gitee.com/fablabswjtu/wildcode/releases) or [GitHub Releases](https://github.com/g7bb04/wildcode/releases), or build from source (see below). On Windows, run `ye-ide.exe`.
+Download from [GitHub Releases](https://github.com/g7bb04/wildcode/releases), or build from source (see below). On Windows, run `ye-ide.exe`.
 
 ### 2. First-time setup (once)
 
