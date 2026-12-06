@@ -1,13 +1,13 @@
 /*
- * Wild IDE website
+ * Ye IDE website
  * Set GITHUB_URL after the GitHub repository exists to show the footer link.
  */
-const GITHUB_URL = "https://github.com/g7bb04/wildcode";
+const GITHUB_URL = "https://github.com/g7bb04/yecode";
 
 const I18N = {
   zh: {
-    "meta.title": "Wild IDE · 野IDE — 极简 Arduino / ESP32 IDE",
-    "meta.description": "Wild IDE 是一个用 Rust 写的极简 Arduino / ESP32 IDE。没有项目树、插件市场或 AI，打开、写代码、编译上传。",
+    "meta.title": "Ye IDE · 野IDE — 极简 Arduino / ESP32 IDE",
+    "meta.description": "Ye IDE 是一个用 Rust 写的极简 Arduino / ESP32 IDE。没有项目树、插件市场或 AI，打开、写代码、编译上传。",
 
     "skip": "跳到主要内容",
     "nav.features": "功能",
@@ -36,7 +36,7 @@ const I18N = {
     "mock.clear": "清空",
     "mock.status": "就绪 · Arduino CLI 1.5.1 · ESP32 3.3.10-cn · v0.1.0",
 
-    "features.eyebrow": "WHY WILD",
+    "features.eyebrow": "WHY YE",
     "features.title": "少一点工具，<br><span class='accent'>多一点创造。</span>",
     "features.lede": "每一个功能都围绕同一个目标：让你从打开程序到看到开发板运行，中间少几步。",
     "features.f1.title": "单窗口工作流",
@@ -56,7 +56,7 @@ const I18N = {
     "start.title": "三步，<br><span class='accent'>开始写代码。</span>",
     "start.lede": "第一次启动需要联网安装工具链，之后就可以离线编辑。整个过程都有中文提示。",
     "start.s1.title": "下载并运行",
-    "start.s1.body": "解压后双击 wild-ide.exe。免安装；配置和草稿保存在 %APPDATA%\\WildIDE。",
+    "start.s1.body": "解压后双击 ye-ide.exe。免安装；配置和草稿保存在 %APPDATA%\\YeIDE。",
     "start.s2.title": "安装 ESP32 支持",
     "start.s2.body": "按顶部提示下载 Arduino CLI，再安装 ESP32 开发支持。中国大陆网络默认使用镜像。",
     "start.s3.title": "编译，然后上传",
@@ -73,7 +73,7 @@ const I18N = {
     "philosophy.eyebrow": "PHILOSOPHY",
     "philosophy.title": "工具应该<br><span class='accent'>退到工作流后面。</span>",
     "philosophy.quote": "“一个顺手的工具，应该让你忘记它的存在。”",
-    "philosophy.p1": "Wild IDE 从一个很具体的挫败感开始：只想让一块 ESP32 闪个灯，却要先穿过项目树、插件、配置和一堆不认识的概念。",
+    "philosophy.p1": "Ye IDE 从一个很具体的挫败感开始：只想让一块 ESP32 闪个灯，却要先穿过项目树、插件、配置和一堆不认识的概念。",
     "philosophy.p2": "所以我们把界面压到最少：一个编辑器、一个串口、一个输出面板。没有 AI 补全，没有账号，没有插件市场。不是反对这些功能，而是这个工具不需要它们。",
     "philosophy.p3": "它首先为中文用户和中国大陆网络设计。默认镜像、明确的中文提示、能复现的上传流程，比多十个功能更重要。",
     "philosophy.pr1.title": "少即是多",
@@ -85,7 +85,7 @@ const I18N = {
 
     "history.eyebrow": "PROJECT NOTES",
     "history.title": "一条还很短的<br><span class='accent'>时间线。</span>",
-    "history.lede": "Wild IDE 是一个很新的项目。这里记录的不是版本号，而是几次关键的取舍。",
+    "history.lede": "Ye IDE 是一个很新的项目。这里记录的不是版本号，而是几次关键的取舍。",
     "history.t1.date": "2026.10.20",
     "history.t1.title": "起点",
     "history.t1.body": "第一个 commit。目标很简单：做一个打开就能写 ESP32 的桌面工具。",
@@ -118,22 +118,22 @@ const I18N = {
     "faq.eyebrow": "BEFORE YOU GO",
     "faq.title": "几个常见问题。",
     "faq.q1": "为什么目前只有 Windows？",
-    "faq.a1": "第一个测试包只构建了 Windows x64。Wild IDE 使用 Rust + egui，本身可以跨平台；是否提供 macOS / Linux 版本，取决于早期反馈。",
+    "faq.a1": "第一个测试包只构建了 Windows x64。Ye IDE 使用 Rust + egui，本身可以跨平台；是否提供 macOS / Linux 版本，取决于早期反馈。",
     "faq.q2": "为什么只支持 ESP32？",
     "faq.a2": "当前版本专注 ESP32 Arduino 体系。内部保留了通用 FQBN 处理，但还没有为其他平台准备板卡列表。",
     "faq.q3": "上传失败怎么办？",
-    "faq.a3": "先关闭其他串口工具和 Wild IDE 的串口，拔插开发板；原生 USB 板可以按一下 RST。仍失败时按住 BOOT 再点上传，看到 Connecting... 后松开。",
+    "faq.a3": "先关闭其他串口工具和 Ye IDE 的串口，拔插开发板；原生 USB 板可以按一下 RST。仍失败时按住 BOOT 再点上传，看到 Connecting... 后松开。",
     "faq.q4": "以后会加入 AI 吗？",
-    "faq.a4": "不会。Wild IDE 的目标是简单、本地、可预测。没有账号、没有遥测，也没有插件市场。",
+    "faq.a4": "不会。Ye IDE 的目标是简单、本地、可预测。没有账号、没有遥测，也没有插件市场。",
 
     "footer.github": "GitHub",
     "footer.docs": "文档",
     "footer.top": "回到顶部",
-    "footer.fine": "© 2026 Wild IDE contributors. 本地优先，没有 AI，没有账号。"
+    "footer.fine": "© 2026 Ye IDE contributors. 本地优先，没有 AI，没有账号。"
   },
   en: {
-    "meta.title": "Wild IDE — a tiny Arduino / ESP32 IDE",
-    "meta.description": "Wild IDE is a tiny Arduino / ESP32 IDE written in Rust. No project tree, plugin marketplace, or AI. Open it, write code, compile and upload.",
+    "meta.title": "Ye IDE — a tiny Arduino / ESP32 IDE",
+    "meta.description": "Ye IDE is a tiny Arduino / ESP32 IDE written in Rust. No project tree, plugin marketplace, or AI. Open it, write code, compile and upload.",
 
     "skip": "Skip to content",
     "nav.features": "Features",
@@ -162,7 +162,7 @@ const I18N = {
     "mock.clear": "Clear",
     "mock.status": "Ready · Arduino CLI 1.5.1 · ESP32 3.3.10-cn · v0.1.0",
 
-    "features.eyebrow": "WHY WILD",
+    "features.eyebrow": "WHY YE",
     "features.title": "Fewer tools.<br><span class='accent'>More making.</span>",
     "features.lede": "Every feature points at the same goal: fewer steps between opening the app and seeing your board run.",
     "features.f1.title": "Single-window workflow",
@@ -182,7 +182,7 @@ const I18N = {
     "start.title": "Three steps.<br><span class='accent'>Start writing code.</span>",
     "start.lede": "The first launch needs network access to install the toolchain. After that, editing works offline. Every step has clear Chinese prompts.",
     "start.s1.title": "Download and run",
-    "start.s1.body": "Unzip and double-click wild-ide.exe. No installer; settings and drafts live in %APPDATA%\\WildIDE.",
+    "start.s1.body": "Unzip and double-click ye-ide.exe. No installer; settings and drafts live in %APPDATA%\\YeIDE.",
     "start.s2.title": "Install ESP32 support",
     "start.s2.body": "Follow the banner to download Arduino CLI, then install ESP32 support. Mainland China networks use the mirror by default.",
     "start.s3.title": "Compile, then upload",
@@ -199,7 +199,7 @@ const I18N = {
     "philosophy.eyebrow": "PHILOSOPHY",
     "philosophy.title": "The tool should<br><span class='accent'>get out of the way.</span>",
     "philosophy.quote": "“A good tool should make you forget it is there.”",
-    "philosophy.p1": "Wild IDE started from a very specific frustration: you just want to blink an LED on an ESP32, but first you have to navigate a project tree, plugins, settings, and a pile of unfamiliar concepts.",
+    "philosophy.p1": "Ye IDE started from a very specific frustration: you just want to blink an LED on an ESP32, but first you have to navigate a project tree, plugins, settings, and a pile of unfamiliar concepts.",
     "philosophy.p2": "So we reduced the interface to the essentials: an editor, a serial port, and an output panel. No AI completion, no account, no plugin marketplace. Not because those things are bad, but because this tool does not need them.",
     "philosophy.p3": "It is designed first for Chinese-speaking users and mainland China networks. A working mirror, clear Chinese messages, and a reproducible upload flow matter more than ten extra features.",
     "philosophy.pr1.title": "Less is more",
@@ -211,7 +211,7 @@ const I18N = {
 
     "history.eyebrow": "PROJECT NOTES",
     "history.title": "A very short<br><span class='accent'>timeline.</span>",
-    "history.lede": "Wild IDE is a new project. This is not a list of version numbers; it is a record of a few key trade-offs.",
+    "history.lede": "Ye IDE is a new project. This is not a list of version numbers; it is a record of a few key trade-offs.",
     "history.t1.date": "2026.10.20",
     "history.t1.title": "The start",
     "history.t1.body": "The first commit. The goal was simple: a desktop tool that opens straight into an ESP32 sketch.",
@@ -244,18 +244,18 @@ const I18N = {
     "faq.eyebrow": "BEFORE YOU GO",
     "faq.title": "A few common questions.",
     "faq.q1": "Why Windows only for now?",
-    "faq.a1": "The first test package is Windows x64 only. Wild IDE is built with Rust + egui and can be cross-platform; macOS and Linux builds depend on early feedback.",
+    "faq.a1": "The first test package is Windows x64 only. Ye IDE is built with Rust + egui and can be cross-platform; macOS and Linux builds depend on early feedback.",
     "faq.q2": "Why ESP32 only?",
     "faq.a2": "This version focuses on the ESP32 Arduino ecosystem. Generic FQBN handling exists internally, but other platform board lists are not ready yet.",
     "faq.q3": "What if upload fails?",
-    "faq.a3": "Close other serial tools and Wild IDE's serial port, then replug the board. On native-USB boards, press RST once. If it still fails, hold BOOT while clicking Upload and release it when you see Connecting...",
+    "faq.a3": "Close other serial tools and Ye IDE's serial port, then replug the board. On native-USB boards, press RST once. If it still fails, hold BOOT while clicking Upload and release it when you see Connecting...",
     "faq.q4": "Will you add AI later?",
-    "faq.a4": "No. Wild IDE is meant to be simple, local, and predictable. No account, no telemetry, no plugin marketplace.",
+    "faq.a4": "No. Ye IDE is meant to be simple, local, and predictable. No account, no telemetry, no plugin marketplace.",
 
     "footer.github": "GitHub",
     "footer.docs": "Docs",
     "footer.top": "Back to top",
-    "footer.fine": "© 2026 Wild IDE contributors. Local-first. No AI, no account."
+    "footer.fine": "© 2026 Ye IDE contributors. Local-first. No AI, no account."
   }
 };
 
@@ -303,7 +303,7 @@ function applyLanguage(lang) {
   });
 
   try {
-    localStorage.setItem("wild-ide-lang", currentLang);
+    localStorage.setItem("ye-ide-lang", currentLang);
   } catch (_) {
     /* localStorage can be unavailable in private modes. */
   }
@@ -312,7 +312,7 @@ function applyLanguage(lang) {
 function setupLanguage() {
   let saved = "zh";
   try {
-    const stored = localStorage.getItem("wild-ide-lang");
+    const stored = localStorage.getItem("ye-ide-lang");
     if (stored === "zh" || stored === "en") saved = stored;
   } catch (_) {
     /* Ignore. */

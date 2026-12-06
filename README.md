@@ -1,9 +1,9 @@
-# Wild IDE · 野IDE
+# Ye IDE · 野IDE
 
 一个用 Rust 写的极简 Arduino / ESP32 IDE。没有项目树、没有插件市场、没有 AI——
 打开软件、打开串口、写代码、编译上传，界面就像一个顺手的串口调试工具。
 
-[官网](https://g7bb04.github.io/wildcode/) · [English](README.en.md) · [GitHub](https://github.com/g7bb04/wildcode) · [Gitee](https://gitee.com/fablabswjtu/wildcode)
+[官网](https://g7bb04.github.io/yecode/) · [English](README.en.md) · [GitHub](https://github.com/g7bb04/yecode) · [Gitee](https://gitee.com/fablabswjtu/yecode)
 
 ## 特性
 
@@ -24,7 +24,7 @@
 
 ### 1. 获取程序
 
-从 [Release](https://gitee.com/fablabswjtu/wildcode/releases) 下载，或从源码构建（见下文）。Windows 上直接运行 `wild-ide.exe`。
+从 [Release](https://gitee.com/fablabswjtu/yecode/releases) 下载，或从源码构建（见下文）。Windows 上直接运行 `ye-ide.exe`。
 
 ### 2. 首次准备（只需一次）
 
@@ -32,7 +32,7 @@
 
 1. 点击 **「下载并安装」**，程序会优先从 Arduino 官方 CDN
    （`downloads.arduino.cc`）下载 Arduino CLI 到
-   `%APPDATA%\WildIDE\tools\arduino-cli.exe`；官方 CDN 不可用时才回退到 GitHub Release。
+   `%APPDATA%\YeIDE\tools\arduino-cli.exe`；官方 CDN 不可用时才回退到 GitHub Release。
 2. 安装完成后，点击 **「安装 ESP32 支持」**。程序会执行
    `core update-index` 和 `core install`，首次需要下载较多文件，请耐心等待。
    默认开启「使用 Espressif 中国镜像（Jihulab）」：程序会读取 Espressif 官方推荐的中国索引，
@@ -79,23 +79,23 @@
 
 ## 数据目录
 
-Windows 下默认位于 `%APPDATA%\WildIDE\`：
+Windows 下默认位于 `%APPDATA%\YeIDE\`：
 
 | 路径 | 内容 |
 | --- | --- |
 | `config.json` | 开发板、串口、波特率、字号、主题、CLI 路径、中国镜像开关等设置 |
-| `sketch\WildSketch\WildSketch.ino` | 默认草稿（可用「打开文件」切换其他 `.ino`，或用「另存为」保存到自己的项目文件夹） |
+| `sketch\YeSketch\YeSketch.ino` | 默认草稿（可用「打开文件」切换其他 `.ino`，或用「另存为」保存到自己的项目文件夹） |
 | `tools\arduino-cli.exe` | 程序自动下载的 Arduino CLI |
 
 Arduino CLI 自身的开发板数据（core、工具链）由 Arduino CLI 管理，使用其默认数据目录，
-Wild IDE 不会覆盖它，因此可以和 Arduino IDE / 其他 CLI 配置共存。
+Ye IDE 不会覆盖它，因此可以和 Arduino IDE / 其他 CLI 配置共存。
 
 ## 手动安装工具链
 
 如果自动下载不可用：
 
 1. 安装 Arduino CLI，任选其一：
-   - 把 `arduino-cli.exe` 放到 `%APPDATA%\WildIDE\tools\`；
+   - 把 `arduino-cli.exe` 放到 `%APPDATA%\YeIDE\tools\`；
    - 或加入系统 `PATH`；
    - 或在软件 **设置 ⚙ → Arduino CLI** 中指定可执行文件路径。
 2. 打开终端执行。
@@ -117,7 +117,7 @@ Wild IDE 不会覆盖它，因此可以和 Arduino IDE / 其他 CLI 配置共存
    注意要显式指定 `-cn` 版本。Arduino 官方默认索引也包含 `esp32:esp32`，
    不指定版本时可能安装成从 GitHub 下载的全球版。
 
-3. 回到 Wild IDE，点击 **设置 → 重新检测** 或工具栏的开发板刷新按钮。
+3. 回到 Ye IDE，点击 **设置 → 重新检测** 或工具栏的开发板刷新按钮。
 
 ## 中国大陆网络 / 镜像
 
@@ -161,7 +161,7 @@ cargo test                # 运行单元测试
 cargo build --release     # 发布构建
 ```
 
-产物为 `target/release/wild-ide.exe`（Windows）或 `target/release/wild-ide`。
+产物为 `target/release/ye-ide.exe`（Windows）或 `target/release/ye-ide`。
 
 发布配置启用了 LTO、体积优化和符号剥离，程序体积较小。
 
@@ -197,15 +197,15 @@ src/
 **上传失败：`Could not open COMx` / `PermissionError(13)` / `A device attached to the system is not functioning`？**
 这通常是 Windows 的串口或 USB CDC 状态异常，不是编译或开发板选择错误。请依次尝试：
 
-1. 关闭 Arduino IDE、其他串口监视器，以及 Wild IDE 的「打开串口」。
+1. 关闭 Arduino IDE、其他串口监视器，以及 Ye IDE 的「打开串口」。
 2. 拔下开发板 USB 后重新插上；LOLIN S2 Mini 等原生 USB 板可以按一下 `RST`。
 3. 等端口重新出现后，再点击「上传」。
 
 如果仍失败，按住 `BOOT` 再点「上传」，看到 `Connecting...` 后松开。
-Wild IDE 会先编译、再单独上传，上传前释放串口，并自动重试一次。
+Ye IDE 会先编译、再单独上传，上传前释放串口，并自动重试一次。
 
 **串口能打开但收不到数据？**
-ESP32-S2 / S3 等原生 USB CDC 板卡只有在 DTR 置位（`DtrEnable = true`）时才发送数据。Wild IDE 打开串口时会自动置位 DTR；
+ESP32-S2 / S3 等原生 USB CDC 板卡只有在 DTR 置位（`DtrEnable = true`）时才发送数据。Ye IDE 打开串口时会自动置位 DTR；
 如果你用的是其他串口工具，也要确认 DTR 已启用。
 
 **串口输出乱码？**

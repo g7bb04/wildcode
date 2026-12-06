@@ -1,10 +1,10 @@
-# Wild IDE
+# Ye IDE
 
 A tiny Arduino / ESP32 IDE written in Rust. No project tree, no plugin marketplace, no AI —
 just open the app, open the serial port, write code, compile and upload. The layout feels like
 a serial debugging tool.
 
-[中文](README.md) · [Website](https://g7bb04.github.io/wildcode/) · [GitHub](https://github.com/g7bb04/wildcode) · [Gitee](https://gitee.com/fablabswjtu/wildcode)
+[中文](README.md) · [Website](https://g7bb04.github.io/yecode/) · [GitHub](https://github.com/g7bb04/yecode) · [Gitee](https://gitee.com/fablabswjtu/yecode)
 
 ## Features
 
@@ -32,7 +32,7 @@ a serial debugging tool.
 
 ### 1. Get the app
 
-Download a [release build](https://gitee.com/fablabswjtu/wildcode/releases), or build from source (see below). On Windows, run `wild-ide.exe`.
+Download a [release build](https://gitee.com/fablabswjtu/yecode/releases), or build from source (see below). On Windows, run `ye-ide.exe`.
 
 ### 2. First-time setup (once)
 
@@ -40,7 +40,7 @@ On first launch a banner appears at the top:
 
 1. Click **Download and install**. The app prefers Arduino's official CDN
    (`downloads.arduino.cc`) and falls back to GitHub Releases only if the CDN is unavailable.
-   Arduino CLI is placed at `%APPDATA%\WildIDE\tools\arduino-cli.exe`.
+   Arduino CLI is placed at `%APPDATA%\YeIDE\tools\arduino-cli.exe`.
 2. When that finishes, click **Install ESP32 support**. The app runs `core update-index` and
    `core install`. The first install downloads a lot of files and can take a while.
    "Use Espressif China mirror (Jihulab)" is enabled by default: the app reads Espressif's official
@@ -88,15 +88,15 @@ A sample LED-blink sketch is created automatically on first run.
 
 ## Data Locations
 
-On Windows everything lives under `%APPDATA%\WildIDE\`:
+On Windows everything lives under `%APPDATA%\YeIDE\`:
 
 | Path | Contents |
 | --- | --- |
 | `config.json` | Board, port, baud rate, font size, theme, CLI path, mirror switch |
-| `sketch\WildSketch\WildSketch.ino` | Default sketch (use Open to switch to another `.ino`, or Save As to keep it in your own project folder) |
+| `sketch\YeSketch\YeSketch.ino` | Default sketch (use Open to switch to another `.ino`, or Save As to keep it in your own project folder) |
 | `tools\arduino-cli.exe` | Arduino CLI downloaded by the app |
 
-Arduino CLI manages its own core/toolchain data in its default data directory. Wild IDE does not
+Arduino CLI manages its own core/toolchain data in its default data directory. Ye IDE does not
 override it, so it can coexist with Arduino IDE and other CLI setups.
 
 ## Manual Toolchain Setup
@@ -104,7 +104,7 @@ override it, so it can coexist with Arduino IDE and other CLI setups.
 If automatic download is unavailable:
 
 1. Install Arduino CLI using any of:
-   - place `arduino-cli.exe` in `%APPDATA%\WildIDE\tools\`;
+   - place `arduino-cli.exe` in `%APPDATA%\YeIDE\tools\`;
    - add it to `PATH`;
    - set its path in **Settings ⚙ → Arduino CLI**.
 2. Run the official commands:
@@ -125,7 +125,7 @@ If automatic download is unavailable:
    Specify the `-cn` version explicitly. Arduino's default index also contains `esp32:esp32`, so
    an unversioned `core install esp32:esp32` may select the global package and download from GitHub.
 
-3. Back in Wild IDE, click **Settings → Re-detect** or the board refresh button.
+3. Back in Ye IDE, click **Settings → Re-detect** or the board refresh button.
 
 ## Mainland China / Mirror
 
@@ -169,7 +169,7 @@ cargo test                # run unit tests
 cargo build --release     # release build
 ```
 
-The binary is written to `target/release/wild-ide.exe` on Windows or `target/release/wild-ide`
+The binary is written to `target/release/ye-ide.exe` on Windows or `target/release/ye-ide`
 elsewhere. The release profile enables LTO, size optimization, codegen-units = 1, and symbol
 stripping.
 
@@ -206,12 +206,12 @@ Progress is shown in the Build output tab.
 **Upload fails with `Could not open COMx`, `PermissionError(13)`, or `A device attached to the system is not functioning`?**
 This is usually a Windows serial/USB CDC state problem, not a compile or board-selection error. Try:
 
-1. Close Arduino IDE, other serial monitors, and Wild IDE's **Open serial**.
+1. Close Arduino IDE, other serial monitors, and Ye IDE's **Open serial**.
 2. Unplug and replug the board. For native-USB boards such as the LOLIN S2 Mini, press `RST` once.
 3. Wait for the port to reappear, then click **Upload** again.
 
 If it still fails, hold `BOOT` while clicking Upload, then release it after `Connecting...` appears.
-Wild IDE now compiles first, uploads separately, releases the serial port before uploading, and retries once.
+Ye IDE now compiles first, uploads separately, releases the serial port before uploading, and retries once.
 
 **Garbled serial output?**
 Switch the baud rate to the value used by `Serial.begin(...)` in your sketch.
